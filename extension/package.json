@@ -1,0 +1,26 @@
+{
+  "name": "contalegal-extension",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Extensão do Chrome da ContaLegal: atualização de débitos judiciais e CDA-MT, para advogados.",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "build:dev": "node scripts/build.mjs --dev",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "package": "node scripts/package.mjs",
+    "indices": "node scripts/update-indices.mjs",
+    "check": "npm run typecheck && npm test && npm run package"
+  },
+  "dependencies": {
+    "decimal.js": "^10.4.3"
+  },
+  "devDependencies": {
+    "@types/chrome": "^0.0.268",
+    "@types/node": "^22.0.0",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.5.2",
+    "vitest": "^3.2.0"
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "extName": { "message": "ContaLegal — Brazilian Court Debt Calculator" },
+  "extDescription": { "message": "Updates Brazilian court debts and MT tax certificates with official BCB indices, interest, fines and fees." },
+  "actionTitle": { "message": "Open the ContaLegal calculator" }
+}
