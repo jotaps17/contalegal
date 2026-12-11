@@ -1,0 +1,44 @@
+# Monthly refresh of the index snapshot bundled in the Chrome extension.
+# Opens a pull request; nothing is merged automatically.
+name: Atualizar índices da extensão
+
+on:
+  schedule:
+    - cron: "0 12 15 * *" # day 15, after the BCB publishes the previous month
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  indices:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: extension
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: extension/package-lock.json
+      - run: npm ci
+      - run: npm run indices
+      - run: npm test
+      - name: Abrir PR se houver mudança
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if git diff --quiet -- src/data/indices.json; then echo "Sem mudanças."; exit 0; fi
+          BRANCH="indices/$(date +%Y-%m)"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add src/data/indices.json
+          git commit -m "Extensão: índices BCB de $(date +%m/%Y)"
+          git push -u origin "$BRANCH" --force-with-lease
+          gh pr create --title "Extensão: índices BCB de $(date +%m/%Y)" \
+            --body "Atualização automática do snapshot de índices (src/data/indices.json). Confira as diferenças antes de fazer merge." \
+            --base main --head "$BRANCH" || echo "PR já existe."

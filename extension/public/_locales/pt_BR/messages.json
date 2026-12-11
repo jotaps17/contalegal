@@ -1,0 +1,5 @@
+{
+  "extName": { "message": "ContaLegal — Cálculos Judiciais" },
+  "extDescription": { "message": "Atualização de débitos judiciais e CDA-MT com índices oficiais do BCB, juros, multa e honorários. Para advogados." },
+  "actionTitle": { "message": "Abrir a calculadora ContaLegal" }
+}

@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ContaLegal — Cálculos Judiciais</title>
+  <link rel="stylesheet" href="app.css" />
+</head>
+<body>
+  <header class="topo">
+    <div>
+      <h1>ContaLegal</h1>
+      <p class="sub">Atualização de débitos judiciais e CDA-MT</p>
+    </div>
+    <div class="indices">
+      <span id="statusIndices">Índices embutidos</span>
+      <button type="button" id="atualizarIndices" class="sec">Atualizar índices do BCB</button>
+    </div>
+  </header>
+
+  <nav class="abas" role="tablist">
+    <button type="button" role="tab" id="abaJudicial" aria-selected="true" aria-controls="painelJudicial">Débito judicial</button>
+    <button type="button" role="tab" id="abaCda" aria-selected="false" aria-controls="painelCda">CDA — Mato Grosso</button>
+  </nav>
+
+  <main>
+    <section id="painelJudicial" role="tabpanel" aria-labelledby="abaJudicial">
+      <form id="formJudicial" novalidate>
+        <fieldset>
+          <legend>Correção monetária</legend>
+          <label>Valor principal (R$)<input name="valor" inputmode="decimal" required placeholder="10.000,00" /></label>
+          <label>Índice<select name="indice" id="indice"></select></label>
+          <label>Data inicial<input name="dataIni" type="date" required /></label>
+          <label>Data final<input name="dataFim" type="date" required /></label>
+        </fieldset>
+        <fieldset>
+          <legend>Juros de mora (simples)</legend>
+          <label>Taxa (% ao mês)<input name="juros" inputmode="decimal" value="1" /></label>
+          <label>Início dos juros<input name="jurosIni" type="date" /><small>Vazio = início da correção</small></label>
+          <label>Fim dos juros<input name="jurosFim" type="date" /><small>Vazio = fim da correção</small></label>
+        </fieldset>
+        <fieldset>
+          <legend>Multa, honorários e despesas</legend>
+          <label class="check"><input name="multa523" type="checkbox" /> Multa do art. 523 do CPC (10%)</label>
+          <label>Outra multa (%)<input name="multaPct" inputmode="decimal" placeholder="0" /></label>
+          <label>Honorários (%)<input name="honPct" inputmode="decimal" placeholder="0" /></label>
+          <label>Base dos honorários
+            <select name="honBase"><option value="condenacao">Condenação (corrigido + juros)</option><option value="causa">Valor da causa corrigido</option></select>
+          </label>
+          <label>Valor da causa (R$)<input name="valorCausa" inputmode="decimal" placeholder="Só se a base for a causa" /></label>
+          <label>Despesas adicionais (R$)<input name="despesas" inputmode="decimal" placeholder="0,00" /></label>
+        </fieldset>
+        <button type="submit">Calcular</button>
+      </form>
+    </section>
+
+    <section id="painelCda" role="tabpanel" aria-labelledby="abaCda" hidden>
+      <form id="formCda" novalidate>
+        <fieldset>
+          <legend>Certidão de Dívida Ativa — Estado de MT</legend>
+          <label>Valor da CDA (R$)<input name="valor" inputmode="decimal" required placeholder="5.000,00" /></label>
+          <label>Data inicial<input name="dataIni" type="date" required /></label>
+          <label>Data final<input name="dataFim" type="date" required /></label>
+          <p class="nota">Fases aplicadas automaticamente: IGP-DI + 1% a.m. até abr/2021; IPCA + 1% a.m. de mai/2021 a fev/2024; SELIC a partir de mar/2024.</p>
+        </fieldset>
+        <button type="submit">Calcular</button>
+      </form>
+    </section>
+
+    <p id="erro" class="erro" role="alert" hidden></p>
+
+    <section id="resultado" hidden aria-live="polite">
+      <div class="acoes">
+        <h2 id="tituloResultado">Resultado</h2>
+        <button type="button" id="copiar" class="sec">Copiar memória</button>
+        <button type="button" id="imprimir" class="sec">Imprimir / PDF</button>
+      </div>
+      <table id="resumo" class="resumo"></table>
+      <h3>Memória de cálculo</h3>
+      <div id="memoria"></div>
+      <p class="aviso">Conferência obrigatória. Os valores seguem os parâmetros informados e os índices exibidos; confira com a decisão judicial antes de usar nos autos.</p>
+    </section>
+  </main>
+
+  <footer>
+    <span id="versao"></span> · J² Data &amp; Intelligence · Nenhum dado do cálculo sai do seu navegador.
+  </footer>
+  <script src="app.js"></script>
+</body>
+</html>
